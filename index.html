@@ -99,6 +99,46 @@
         }
 
         /* ========================================================
+           2.1 谚语轮播 - 简洁淡入淡出
+           ======================================================== */
+        .quote-carousel {
+            width: min(100%, 760px);
+            min-height: 76px;
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .quote-text {
+            margin: 0;
+            color: #555555;
+            font-size: 15px;
+            line-height: 1.8;
+            transition: opacity 0.6s ease;
+            opacity: 1;
+        }
+
+        .quote-text.is-fading {
+            opacity: 0;
+        }
+
+        .quote-source {
+            margin: 0;
+            color: #999999;
+            font-size: 12px;
+            line-height: 1.5;
+            transition: opacity 0.6s ease;
+            opacity: 1;
+        }
+
+        .quote-source.is-fading {
+            opacity: 0;
+        }
+
+        /* ========================================================
            3. 作品区域 (Works) - 卡片式响应式布局
            ======================================================== */
         .works-grid {
@@ -221,6 +261,10 @@
             <p class="profile-bio">
                 欢迎来到我的个人空间。一个成分复杂的“图灵派”计算机爱好者。
             </p>
+            <div class="quote-carousel" aria-live="polite" aria-atomic="true">
+                <p class="quote-text" id="quote-text"></p>
+                <p class="quote-source" id="quote-source"></p>
+            </div>
         </section>
 
         <section id="works" class="section">
@@ -228,13 +272,7 @@
             
             <div class="works-grid">
 
-                <a href="https://pan.quark.cn/s/40f584557440" target="_blank" class="work-card">
-                    <img src="/res/school-map.webp" alt="作品封面" class="work-img">
-                    <div class="work-info">
-                        <h4 class="work-title">全国已知戒网瘾学校名单查询统计系统3.0</h4>
-                        <p class="work-desc">查询·统计·分布图</p>
-                    </div>
-                </a>
+                
                 
                 <a href="https://jfwj.yllty.de/" target="_blank" class="work-card">
                     <img src="https://me.yllty.de/res/1000004434.jpg" alt="作品封面" class="work-img">
@@ -332,6 +370,48 @@
 
             loadComponent('header-placeholder', 'header.txt');
             loadComponent('footer-placeholder', 'footer.txt');
+
+            // 谚语列表：新增内容时，在此数组中添加一项即可。
+            // source 可省略；不填写出处时只显示正文。
+            const quotes = [
+                { text: '走自己的路，让别人说去吧', source: '但丁' },
+                { text: '总会有地上的生灵，敢于直面雷霆的威光。' },
+                { text: '在没有黑暗的地方，我们终将重逢。', source: '乔治·奥威尔《一九八四》' },
+                { text: '所有动物一律平等，但有些动物比其他动物更加平等。', source: '乔治·奥威尔《动物农场》' },
+                { text: '罪恶的行为总有一天会发现，虽然地上所有的泥土把它们遮掩。', source: '莎士比亚《哈姆雷特》' },
+                { text: '上帝给每个人的心灵提供了在“真理”与“安宁”之间选择的机会。你可以任选其一，但永远无法兼得。', source: '拉尔夫·沃尔多·爱默生' },
+                { text: '一滴邪恶的汁液，往往会毁掉全部高贵的品质，使人声名狼藉。', source: '莎士比亚《哈姆雷特》' },
+                { text: '我们认为下述真理是不言而喻的：人人生而平等，造物主赋予他们若干不可剥夺的权利，其中包括生命权、自由权和追求幸福的权利。', source: '《独立宣言》' },
+                { text: 'I hate the world, but I still love the world.' }
+            ];
+
+            const quoteText = document.getElementById('quote-text');
+            const quoteSource = document.getElementById('quote-source');
+            let quoteIndex = 0;
+
+            function showQuote(index) {
+                const quote = quotes[index];
+                quoteText.textContent = quote.text;
+                quoteSource.textContent = quote.source ? '—— ' + quote.source : '';
+                quoteSource.hidden = !quote.source;
+            }
+
+            if (quoteText && quoteSource && quotes.length > 0) {
+                showQuote(quoteIndex);
+
+                // 每 6 秒切换一条，正文与出处同步淡出、淡入。
+                window.setInterval(() => {
+                    quoteText.classList.add('is-fading');
+                    quoteSource.classList.add('is-fading');
+
+                    window.setTimeout(() => {
+                        quoteIndex = (quoteIndex + 1) % quotes.length;
+                        showQuote(quoteIndex);
+                        quoteText.classList.remove('is-fading');
+                        quoteSource.classList.remove('is-fading');
+                    }, 600);
+                }, 6000);
+            }
         });
     </script>
 </body>
