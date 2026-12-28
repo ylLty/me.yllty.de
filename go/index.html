@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="js">
+        <p>JavaScript is disabled. Please enable JavaScript to use this service.</p>
+        <p>JavaScript 已被禁用。请启用 JavaScript 以使用此服务。</p>
+    </div>
+    
+    <script>
+        // 短链接列表
+        const links = {
+            "wcc-dl": "https://pan.quark.cn/s/58ff301a9243",
+            "me": "https://me.yllty.de/"
+        };
+        const urlParams = new URLSearchParams(window.location.search);
+        const linkId = urlParams.get("id");
+        if (linkId && links[linkId]) {
+            window.location.href = links[linkId];
+        }
+        else {
+            // 如果没有匹配的短链接，显示跳转失败信息
+            const el = document.getElementById('js');
+            if (el) {
+                el.innerHTML = `
+                    <h1>跳转失败</h1>
+                    <p>无法找到指定的短链接，请检查链接是否正确。</p>
+                `;
+            }
+            else{
+                console.error("el is null");
+            }
+        }
+    </script>
+</body>
+</html>
